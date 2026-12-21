@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Task Tracker | Fresher Hub</title>
+
+    <!-- Shared Tailwind Theme -->
+    <link rel="stylesheet" href="../../src/output.css" />
+  </head>
+
+  <body class="flex min-h-dvh flex-col overflow-x-hidden bg-surface">
+    <!-- Common Header -->
+    <div id="header-bar" class="sticky top-0 z-50 shrink-0"></div>
+
+    <!-- Main Content -->
+    <main class="mx-auto w-full max-w-313.75 flex-1 p-3 sm:p-4 lg:px-5 lg:py-5">
+      <!-- Page Heading -->
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-heading sm:text-3xl">
+          Task Tracker
+        </h1>
+
+        <p class="mt-1.5 text-sm text-secondary">
+          Manage and track your assigned tasks.
+        </p>
+      </div>
+
+      <!-- Add Task Form -->
+      <section
+        class="mb-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-sm"
+      >
+        <div
+          class="border-b border-line-soft bg-primary-soft/60 px-4 py-4 sm:px-6"
+        >
+          <h2 class="text-xl font-bold text-heading">Add New Task</h2>
+
+          <p class="mt-1 text-sm text-secondary">
+            Assign a new task to a fresher.
+          </p>
+        </div>
+
+        <form
+          id="taskForm"
+          class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4"
+        >
+          <!-- Task Title -->
+          <div>
+            <label
+              for="title"
+              class="mb-1.5 block text-sm font-semibold text-label"
+            >
+              Task Title
+            </label>
+
+            <input
+              type="text"
+              id="title"
+              placeholder="Enter task title"
+              required
+              class="field-input"
+            />
+          </div>
+
+          <!-- Assigned To -->
+          <div>
+            <label
+              for="assignedTo"
+              class="mb-1.5 block text-sm font-semibold text-label"
+            >
+              Assigned To
+            </label>
+
+            <select id="assignedTo" required class="field-input">
+              <option value="">Select fresher</option>
+            </select>
+          </div>
+
+          <!-- Due Date -->
+          <div>
+            <label
+              for="dueDate"
+              class="mb-1.5 block text-sm font-semibold text-label"
+            >
+              Due Date
+            </label>
+
+            <input type="date" id="dueDate" required class="field-input" />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex items-end">
+            <button type="submit" id="subBtn" class="btn-primary w-full">
+              + Add Task
+            </button>
+          </div>
+        </form>
+      </section>
+     
+    </main>
+
+    <!-- Common Footer -->
+    <div id="footer-container" class="shrink-0"></div>
+
+    <!-- Mobile Navigation Toggle -->
+    <script>
+      document.addEventListener(
+        "click",
+        function (e) {
+          var button = e.target.closest("#menuButton");
+
+          if (button) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var scope = button.closest("header") || document;
+            var nav = scope.querySelector("#mainNavigation");
+
+            if (!nav) return;
+
+            nav.style.removeProperty("display");
+
+            var isOpen = nav.classList.toggle("nav-open");
+
+            button.setAttribute("aria-expanded", String(isOpen));
+
+            return;
+          }
+
+          if (
+            window.innerWidth < 768 &&
+            e.target.closest("#mainNavigation a")
+          ) {
+            var openNav = document.getElementById("mainNavigation");
+
+            if (openNav) {
+              openNav.classList.remove("nav-open");
+            }
+          }
+        },
+        true,
+      );
+    </script>
+
+    <!-- Task Tracker JavaScript -->
+    <script src="task-tracker.js"></script>
+  </body>
+</html>
